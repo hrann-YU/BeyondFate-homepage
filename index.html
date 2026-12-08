@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BeyondFate generates audio-driven videos with persistent visual identity and explicit control over who speaks when.">
+  <meta name="theme-color" content="#101310">
+  <title>BeyondFate — Audio-Driven Video Generation</title>
+  <link rel="stylesheet" href="styles.css?v=paired-gallery-4">
+  <script src="demo-data.js?v=long-talk-eve-take2-20261208" defer></script>
+  <script src="app.js?v=long-talk-20261208" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BeyondFate</a>
+      <nav aria-label="Project navigation">
+        <a href="#long-video">Long video</a>
+        <a href="#dialogue">Dialogue</a>
+        <a href="#method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="title">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> AUDIO-DRIVEN VIDEO GENERATION</p>
+          <h1 id="title">BeyondFate<span>.</span></h1>
+          <p class="subtitle">Persistent Identity and Explicit Speaker Control<br class="desktop-break"> for Infinite-Length Audio-Driven Video Generation</p>
+          <p class="lede">Generate long videos from driving audio while preserving the subject’s appearance and controlling which character speaks at each moment.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#long-video">Watch demos <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#method">Explore the method <span aria-hidden="true">↗</span></a>
+            <span class="code-cta">
+              <button type="button" class="button secondary code-button" aria-disabled="true" aria-describedby="code-availability">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 5.5-4.5 4.5 4.5 4.5m7-9 4.5 4.5-4.5 4.5m-2-10-3 11"/></svg>
+                Code
+              </button>
+              <span id="code-availability" class="code-tooltip" role="tooltip">Coming soon</span>
+            </span>
+          </div>
+        </div>
+        <figure class="hero-demo">
+          <video id="cover-video" autoplay muted loop playsinline preload="metadata"
+            poster="media/gallery/long-action-planning-07.webp" aria-label="With Action Planning, Case 7">
+            <source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/gallery--long-action-planning-07.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="hero-sound" aria-label="Cover audio" aria-controls="cover-video" aria-pressed="false">Sound on</button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="long-video" aria-labelledby="long-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="number">01</span> LONG-HORIZON GENERATION</p>
+        <h2 id="long-title">Audio Driven Animation</h2>
+        <p class="showcase-count" data-count-galleries="long-sing long-action-planning long-talk">24 showcased videos</p>
+      </div>
+
+      <h3 class="showcase-group-title">Sing &amp; Talking</h3>
+      <div class="gallery-heading"><h4>Singing performances</h4><span class="chip">8 VIDEOS</span></div>
+      <div class="dialogue-grid singing-grid" data-gallery="long-sing"></div>
+      <section class="action-gallery" id="with-action-planning" aria-labelledby="action-planning-title">
+        <div class="gallery-heading gallery-heading-spaced"><h4 id="action-planning-title">With Action Planning</h4><span class="chip">8 VIDEOS</span></div>
+        <p class="gallery-description">Action planning adapts gestures to the music while keeping the character and scene consistent.</p>
+        <figure class="planning-diagram" id="action-planning-diagram" aria-labelledby="planning-diagram-caption">
+          <figcaption id="planning-diagram-caption">Per-window action planning</figcaption>
+          <div class="planning-flow">
+            <div class="planning-inputs" role="group" aria-label="Four inputs to the MLLM">
+              <div class="planning-node planning-input"><var>I<sub>0</sub></var><span>Initial frame</span></div>
+              <div class="planning-node planning-input"><var>a<sub>j</sub></var><span>Current audio</span></div>
+              <div class="planning-node planning-input"><var>c<sub>0</sub></var><span>Base prompt</span></div>
+              <div class="planning-node planning-input"><var>c<sub>j&minus;1</sub></var><span>Previous prompt</span></div>
+            </div>
+            <span class="planning-arrow" aria-hidden="true">&#8594;</span>
+            <div class="planning-node planning-node-active">
+              <h4>MLLM</h4>
+              <p class="planning-equation"><var>c<sub>j</sub></var> = MLLM(<var>I<sub>0</sub></var>, <var>a<sub>j</sub></var>, <var>c<sub>0</sub></var>, <var>c<sub>j&minus;1</sub></var>)</p>
+            </div>
+            <span class="planning-arrow" aria-hidden="true">&#8594;</span>
+            <div class="planning-node">
+              <h4>Video continuation</h4>
+              <p>Generates with action prompt <var>c<sub>j</sub></var></p>
+            </div>
+            <p class="planning-feedback"><span aria-hidden="true">&#8630;</span> Reuse <var>c<sub>j</sub></var> in the next window.</p>
+          </div>
+        </figure>
+        <div class="dialogue-grid singing-grid" data-gallery="long-action-planning"></div>
+      </section>
+      <div class="gallery-heading gallery-heading-spaced"><h4>Long-form monologues</h4><span class="chip">8 VIDEOS</span></div>
+      <div class="long-grid" data-gallery="long-talk" data-prepend-demos="4">
+        <article class="card long-card">
+          <video id="featured-video" width="1120" height="832" controls playsinline preload="none" poster="media/talk-frame-0.webp" aria-label="Monologue, Case 5">
+            <source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/long-talk-01.mp4" type="video/mp4">
+            <a href="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/long-talk-01.mp4">Download Case 5</a>
+          </video>
+          <div class="card-body">
+            <div class="card-heading"><h3>Case 5</h3><span class="chip">05:00</span></div>
+            <div class="seek" hidden aria-label="Jump to a video timestamp">
+              <button type="button" data-time="0">00:00</button>
+              <button type="button" data-time="60">01:00</button>
+              <button type="button" data-time="120">02:00</button>
+              <button type="button" data-time="180">03:00</button>
+              <button type="button" data-time="240">04:00</button>
+              <button type="button" data-time="290">04:50</button>
+            </div>
+            <div data-inputs="featured-1"></div>
+          </div>
+        </article>
+        <article class="card long-card">
+          <video width="1120" height="832" controls playsinline preload="none" poster="media/long-talk-02.webp" aria-label="Monologue, Case 6">
+            <source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/long-talk-02.mp4" type="video/mp4">
+            <a href="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/long-talk-02.mp4">Download Case 6</a>
+          </video>
+          <div class="card-body">
+            <div class="card-heading"><h3>Case 6</h3><span class="chip">05:00</span></div>
+            <div data-inputs="featured-2"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="dialogue" aria-labelledby="dialogue-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="number">02</span> MULTI-PERSON DIALOGUE</p>
+        <h2 id="dialogue-title">Speaker Control in Dialogue</h2>
+        <p>Speaker time intervals and person boxes link each turn in a mixed audio track to the designated character. Watch short scenes with two or three participants, followed by extended conversations.</p>
+      </div>
+      <div class="gallery-heading"><h3>Short dialogue scenes</h3><span class="chip">8 VIDEOS</span></div>
+      <div class="dialogue-grid" data-gallery="dialogue">
+        <article class="card">
+          <video width="1280" height="736" controls playsinline preload="none" poster="media/dialogue-01.webp" aria-label="Short dialogue, Case 1"><source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-01.mp4" type="video/mp4"><a href="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-01.mp4">Download Case 1</a></video>
+          <div class="card-body">
+            <div class="card-heading"><h3>Case 1</h3><span class="chip">2 PEOPLE</span></div>
+            <div data-inputs="featured-3"></div>
+          </div>
+        </article>
+        <article class="card">
+          <video width="1280" height="736" controls playsinline preload="none" poster="media/dialogue-02.webp" aria-label="Short dialogue, Case 2"><source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-02.mp4" type="video/mp4"><a href="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-02.mp4">Download Case 2</a></video>
+          <div class="card-body">
+            <div class="card-heading"><h3>Case 2</h3><span class="chip">3 PEOPLE</span></div>
+            <div data-inputs="featured-4"></div>
+          </div>
+        </article>
+        <article class="card">
+          <video width="1280" height="736" controls playsinline preload="none" poster="media/dialogue-03.webp" aria-label="Short dialogue, Case 3"><source src="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-03.mp4" type="video/mp4"><a href="https://github.com/hrann-YU/BeyondFate-homepage/releases/download/demo-media-v1/dialogue-03.mp4">Download Case 3</a></video>
+          <div class="card-body">
+            <div class="card-heading"><h3>Case 3</h3><span class="chip">3 PEOPLE</span></div>
+            <div data-inputs="featured-5"></div>
+          </div>
+        </article>
+      </div>
+      <div class="gallery-heading gallery-heading-spaced" id="long-dialogue"><h3>Long-form multi-person dialogue</h3><span class="chip">4 VIDEOS</span></div>
+      <div class="dialogue-grid" data-gallery="long-dialogue"></div>
+    </section>
+
+    <section class="section wrap" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="number">03</span> METHOD OVERVIEW</p>
+        <h2 id="method-title">Identity, continuation, and speaker control</h2>
+        <p>BeyondFate builds on the LTX-2.3 audio–video diffusion transformer.</p>
+      </div>
+      <div class="method-grid">
+        <article><span>01</span><h3>Dual-scale identity conditioning</h3><p>The first frame anchors the composition. Separate holistic and face-detail references preserve overall appearance and fine facial details.</p></article>
+        <article><span>02</span><h3>Recurrent latent continuation</h3><p>Each window inherits an overlapping latent prefix from the previous window. The model holds that prefix fixed and denoises only the new suffix.</p></article>
+        <article><span>03</span><h3>Spatio-temporal speaker control</h3><p>Speaker intervals and person boxes form a soft mask that gates the audio-to-video attention residual in the intended region and time span.</p></article>
+      </div>
+      <figure class="diagram">
+        <a href="media/architecture.png"><img loading="lazy" src="media/architecture.png" alt="BeyondFate architecture showing appearance references, driving audio, and overlapping latent windows"></a>
+        <figcaption>BeyondFate architecture. Appearance references guide identity while the inherited latent prefix provides temporal context.</figcaption>
+      </figure>
+      <details class="speaker-diagram">
+        <summary>View the speaker-control diagram</summary>
+        <figure class="diagram">
+          <a href="media/speaker-control.png"><img loading="lazy" src="media/speaker-control.png" alt="Speaker intervals and person boxes produce a soft mask for audio-to-video attention"></a>
+          <figcaption>Speaker control turns box and timeline annotations into a soft token-wise mask.</figcaption>
+        </figure>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>BeyondFate · Research project page</span><a href="#top">Back to top ↑</a></div></footer>
+  <dialog id="input-preview" class="input-preview" aria-labelledby="input-preview-caption">
+    <figure>
+      <button class="preview-close" type="button" aria-label="Close image preview" autofocus>×</button>
+      <img alt="">
+      <figcaption id="input-preview-caption"></figcaption>
+      <p class="preview-status" role="status" hidden></p>
+      <a class="preview-original" target="_blank" rel="noopener">Open image in a new tab</a>
+    </figure>
+  </dialog>
+</body>
+</html>
