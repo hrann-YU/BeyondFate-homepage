@@ -6,11 +6,38 @@
   <meta name="description" content="BeyondFate generates audio-driven videos with persistent visual identity and explicit control over who speaks when.">
   <meta name="theme-color" content="#101310">
   <title>BeyondFate — Audio-Driven Video Generation</title>
-  <link rel="stylesheet" href="styles.css?v=paired-gallery-4">
+  <link rel="stylesheet" href="styles.css?v=entry-progress-1">
   <script src="demo-data.js?v=long-talk-eve-take2-20261208" defer></script>
   <script src="app.js?v=long-talk-20261208" defer></script>
 </head>
 <body>
+  <div id="entry-progress" class="entry-progress" aria-hidden="true" hidden>
+    <span class="entry-label">Audio-Driven Video Generation</span>
+    <strong class="entry-title">BeyondFate<span>.</span></strong>
+    <span class="entry-count">000</span>
+    <div class="entry-track"><i></i></div>
+  </div>
+  <script>
+    (() => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const overlay = document.getElementById("entry-progress");
+      const count = overlay.querySelector(".entry-count");
+      const bar = overlay.querySelector(".entry-track i");
+      const start = performance.now();
+      overlay.hidden = false;
+      window.setTimeout(() => { overlay.hidden = true; }, 1500);
+
+      function update(now) {
+        const ratio = Math.min(1, (now - start) / 1100);
+        const progress = 1 - (1 - ratio) ** 3;
+        count.textContent = String(Math.floor(progress * 100)).padStart(3, "0");
+        bar.style.transform = "scaleX(" + progress + ")";
+        if (ratio < 1) requestAnimationFrame(update);
+        else overlay.classList.add("is-complete");
+      }
+      requestAnimationFrame(update);
+    })();
+  </script>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
